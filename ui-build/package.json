@@ -1,0 +1,17 @@
+{
+  "name": "odiapi-ui-build",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Build-time only: bundles the graph island (React Flow + ELK) into src/odiapi/ui/static/vendor. Not shipped to production.",
+  "type": "module",
+  "scripts": {"build": "node build.mjs"},
+  "dependencies": {
+    "@xyflow/react": "12.11.6",
+    "elkjs": "0.12.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
