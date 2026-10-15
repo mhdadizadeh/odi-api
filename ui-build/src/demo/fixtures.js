@@ -1,0 +1,328 @@
+// Invented fixtures only. This provider has no network or repository dependencies.
+export const objects = [
+  {
+    id: "orders-map",
+    name: "Build order totals",
+    kind: "Mapping",
+    path: "Commerce / Transform / Orders",
+    status: "Partial",
+    description: "Join orders to customers and calculate a line amount.",
+  },
+  {
+    id: "daily-map",
+    name: "Daily revenue summary",
+    kind: "Mapping",
+    path: "Commerce / Analytics",
+    status: "Known",
+    description: "Aggregate daily totals; an invented secondary mapping.",
+  },
+  {
+    id: "legacy-map",
+    name: "Legacy enrichment",
+    kind: "Mapping",
+    path: "Commerce / Legacy",
+    status: "Unsupported",
+    description: "An external transformation whose body is unavailable.",
+  },
+  {
+    id: "orders",
+    name: "Orders",
+    kind: "Datastore",
+    path: "Commerce / Source model",
+    status: "Known",
+    description: "Synthetic order lines with quantity and unit price.",
+  },
+  {
+    id: "customers",
+    name: "Customers",
+    kind: "Datastore",
+    path: "Commerce / Source model",
+    status: "Known",
+    description: "Synthetic customer identifiers and regions.",
+  },
+  {
+    id: "facts",
+    name: "Order facts",
+    kind: "Datastore",
+    path: "Commerce / Warehouse model",
+    status: "Partial",
+    description: "Output fields and one unbound discount reference.",
+  },
+  {
+    id: "nightly",
+    name: "Nightly commerce",
+    kind: "Package",
+    path: "Commerce / Orchestration",
+    status: "Partial",
+    description: "Refresh a variable, run a mapping and handle errors.",
+  },
+  {
+    id: "scenario",
+    name: "COMMERCE_LOAD v003",
+    kind: "Scenario",
+    path: "Commerce / Generated artifacts",
+    status: "Unreviewed",
+    description: "A generated design artifact; not evidence of an actual run.",
+  },
+  {
+    id: "plan",
+    name: "Commerce load plan",
+    kind: "Load plan",
+    path: "Commerce / Orchestration",
+    status: "Known",
+    description: "Parallel ingestion followed by a sequential transform stage.",
+  },
+  {
+    id: "procedure",
+    name: "Refresh reporting cache",
+    kind: "Procedure",
+    path: "Commerce / Utilities",
+    status: "External",
+    description: "Calls an external script; its effects are unknown.",
+  },
+  {
+    id: "function",
+    name: "NORMALIZE_REGION",
+    kind: "Function",
+    path: "Commerce / Utilities",
+    status: "Known",
+    description: "Stored readable example function body.",
+  },
+  {
+    id: "variable",
+    name: "Load date",
+    kind: "Variable",
+    path: "Commerce / Variables",
+    status: "Known",
+    description:
+      "Declared DATE; actual runtime value is not stored in this preview.",
+  },
+  {
+    id: "km",
+    name: "Load warehouse",
+    kind: "Knowledge module",
+    path: "Commerce / Knowledge modules",
+    status: "Unavailable",
+    description:
+      "A body reference exists without readable source in this fixture.",
+  },
+];
+export const expressions = {
+  multiply: {
+    label: "Line amount",
+    raw: "quantity * unit_price",
+    operator: "multiply",
+    symbol: "×",
+    operands: ["quantity", "unit_price"],
+    type: "DECIMAL(18, 2)",
+    note: "Multiplication preserves the operand order and references. Numeric semantics still depend on the source technology.",
+  },
+  add: {
+    label: "Addition example",
+    raw: "quantity + unit_price",
+    operator: "add",
+    symbol: "+",
+    operands: ["quantity", "unit_price"],
+    type: "Unknown",
+    note: "The same input dependencies can describe a completely different computation. Lineage alone cannot distinguish these expressions.",
+  },
+  precedence: {
+    label: "Precedence example",
+    raw: "(quantity + adjustment) * unit_price",
+    operator: "multiply",
+    symbol: "×",
+    operands: ["add(quantity, adjustment)", "unit_price"],
+    type: "Unknown",
+    note: "The addition is a child of multiplication. Parentheses and operand structure are retained; adjustment has no bound source in this fixture.",
+  },
+  unknown: {
+    label: "Discount amount",
+    raw: "external_discount(order_id)",
+    operator: "unsupported function",
+    symbol: "?",
+    operands: ["order_id"],
+    type: "Unknown",
+    note: "The reference is visible, but the external function body is absent. No equivalent calculation is invented.",
+  },
+};
+export const nodeRecords = [
+  {
+    id: "orders",
+    native: "Orders",
+    standard: "Read order lines",
+    kind: "DATASTORE",
+    semantic: "Read",
+    icon: "database",
+    fields: ["customer_id", "quantity", "unit_price"],
+    status: "Known",
+  },
+  {
+    id: "customers",
+    native: "Customers",
+    standard: "Read customers",
+    kind: "DATASTORE",
+    semantic: "Read",
+    icon: "database",
+    fields: ["customer_id", "region"],
+    status: "Known",
+  },
+  {
+    id: "join",
+    native: "Join customers",
+    standard: "Match customer",
+    kind: "JOIN",
+    semantic: "Left join",
+    icon: "merge",
+    fields: ["customer_id", "region"],
+    status: "Known",
+    detail: "orders.customer_id = customers.customer_id",
+  },
+  {
+    id: "calculate",
+    native: "Calculate totals",
+    standard: "Derive amount",
+    kind: "EXPRESSION",
+    semantic: "Project",
+    icon: "formula",
+    fields: ["line_amount", "discount_amount"],
+    status: "Partial",
+    detail: "quantity × unit_price",
+  },
+  {
+    id: "facts",
+    native: "Order facts",
+    standard: "Write order facts",
+    kind: "DATASTORE",
+    semantic: "Write",
+    icon: "database",
+    fields: ["order_id", "line_amount", "region"],
+    status: "Partial",
+  },
+];
+export const mappingEdges = [
+  { id: "o-j", source: "orders", target: "join" },
+  { id: "c-j", source: "customers", target: "join" },
+  { id: "j-x", source: "join", target: "calculate" },
+  { id: "x-f", source: "calculate", target: "facts" },
+];
+export const lineageRecords = [
+  {
+    id: "orders",
+    native: "Orders",
+    kind: "Source dataset",
+    icon: "database",
+    fields: ["order_id", "quantity", "unit_price"],
+    status: "Known",
+  },
+  {
+    id: "facts",
+    native: "Order facts",
+    kind: "Derived dataset",
+    icon: "database",
+    fields: ["order_id", "line_amount", "region"],
+    status: "Partial",
+  },
+  {
+    id: "daily",
+    native: "Daily revenue",
+    kind: "Derived dataset",
+    icon: "database",
+    fields: ["sales_day", "revenue"],
+    status: "Known",
+  },
+  {
+    id: "report",
+    native: "Revenue dashboard",
+    kind: "External consumer",
+    icon: "chart",
+    fields: ["revenue"],
+    status: "Unreviewed",
+  },
+];
+export const workflowRecords = [
+  {
+    id: "date",
+    native: "Set load date",
+    kind: "VARIABLE",
+    icon: "calendar",
+    fields: [],
+    status: "Known",
+  },
+  {
+    id: "load",
+    native: "Build order totals",
+    kind: "MAPPING",
+    icon: "mapping",
+    fields: [],
+    status: "Partial",
+  },
+  {
+    id: "publish",
+    native: "Publish scenario",
+    kind: "PROCEDURE",
+    icon: "file",
+    fields: [],
+    status: "Known",
+  },
+  {
+    id: "failure",
+    native: "Notify operator",
+    kind: "Failure path",
+    icon: "warning",
+    fields: [],
+    status: "External",
+  },
+];
+export const qualityRows = [
+  ["Source capture", "Known", "The selected fixture records are available."],
+  ["Syntax parsing", "Known", "The multiplication has an ordered syntax tree."],
+  [
+    "Reference binding",
+    "Partial",
+    "One external discount reference is unresolved.",
+  ],
+  [
+    "Types / dialect",
+    "Partial",
+    "Numeric declaration retained; coercion is unverified.",
+  ],
+  [
+    "Semantic coverage",
+    "Partial",
+    "External discount behavior is not interpreted.",
+  ],
+  [
+    "Lineage coverage",
+    "Partial",
+    "Known dependencies retained; external effects unknown.",
+  ],
+  [
+    "Independent validation",
+    "Unreviewed",
+    "Synthetic examples have not been compared with production ODI.",
+  ],
+];
+export const demoProvider = Object.freeze({
+  mode: "synthetic",
+  snapshot: "demo-2026-10-15.1",
+  name: "Commerce workspace",
+  search(query = "") {
+    const q = query.trim().toLowerCase();
+    return objects.filter((x) =>
+      (x.name + " " + x.kind + " " + x.path).toLowerCase().includes(q),
+    );
+  },
+  physical(context) {
+    return context === "PROD"
+      ? {
+          orders: "warehouse-east / commerce / raw / orders",
+          facts: "warehouse-east / commerce / mart / order_facts",
+          technology: "PostgreSQL (fixture)",
+        }
+      : {
+          orders: "dev-sandbox / demo / staging / orders",
+          facts: "dev-sandbox / demo / analytics / order_facts",
+          technology: "PostgreSQL (fixture)",
+        };
+  },
+});
