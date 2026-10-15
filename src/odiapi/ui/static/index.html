@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>odiapi - ODI lineage</title>
+  <link rel="icon" href="/workspace/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/graph.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>odiapi <span class="muted">ODI lineage</span></h1>
+    <div class="bar-right">
+      <span id="status" class="muted" role="status"></span>
+      <span id="who" class="muted" hidden></span>
+      <button id="refresh" type="button" hidden>Refresh snapshot</button>
+      <button id="logout" type="button" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="login-view" class="card narrow" hidden>
+      <h2>Sign in</h2>
+      <form id="login-form" autocomplete="on">
+        <label>Username <input id="username" name="username" autocomplete="username" required></label>
+        <label>Password <input id="password" name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Sign in</button>
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="app-view" hidden>
+
+      <nav class="tabs" aria-label="Views">
+        <button id="tab-lineage" type="button" aria-pressed="true">Lineage</button>
+        <button id="tab-model" type="button" aria-pressed="false">Model (operations and expressions)</button>
+        <button id="tab-workflow" type="button" aria-pressed="false">Workflows and inventory</button>
+      </nav>
+      <div id="model-layout" class="layout" hidden>
+        <aside class="card">
+          <h2>Mappings</h2>
+          <label class="sr" for="mapping-search">Search mappings</label>
+          <input id="mapping-search" type="search" placeholder="Search mappings" autocomplete="off">
+          <ul id="mappings" class="results" aria-label="Mappings"></ul>
+          <button id="mappings-more" type="button" hidden>More mappings</button>
+          <p id="model-snapshot" class="muted"></p>
+        </aside>
+        <section class="card grow">
+          <div class="toolbar">
+            <h2 id="model-title">Select a mapping</h2>
+            <label>Context
+              <select id="context"><option value="">(default)</option></select>
+            </label>
+          </div>
+          <p id="model-note" class="muted"></p>
+          <div id="model-graph" class="graph" role="img" aria-label="Operation graph"></div>
+          <h3>Operations</h3>
+          <div class="table-wrap">
+            <table id="operations">
+              <thead><tr><th>Operation</th><th>Kind</th><th>Inputs</th><th>Semantic coverage</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="operation-detail" hidden>
+            <h3 id="operation-title">Operation</h3>
+            <div class="table-wrap"><table id="quality">
+              <thead><tr><th>Dimension</th><th>State</th></tr></thead><tbody></tbody></table></div>
+            <p id="operation-reasons" class="muted"></p>
+          <p id="operation-physical" class="muted"></p>
+            <h4>Field expressions</h4>
+            <ul id="operation-fields" class="results"></ul>
+            <h4>Conditions and grouping</h4>
+            <ul id="operation-predicates" class="results"></ul>
+            <p id="operation-extra" class="muted"></p>
+          </div>
+          <div id="expression-detail" hidden>
+            <h3>Expression</h3>
+            <p class="muted" id="expression-meta"></p>
+            <pre id="expression-raw" class="code"></pre>
+            <h4>Structure</h4>
+            <ul id="expression-tree" class="tree"></ul>
+            <p id="expression-quality" class="muted"></p>
+          </div>
+        </section>
+      </div>
+      <div id="workflow-layout" class="layout" hidden>
+        <aside class="card">
+          <h2>Packages</h2>
+          <ul id="packages" class="results" aria-label="Packages"></ul>
+          <h2>Inventory</h2>
+          <div class="table-wrap"><table id="inventory">
+            <thead><tr><th>Kind</th><th>Represented</th><th>Interpreted</th><th>Opaque</th></tr></thead>
+            <tbody></tbody></table></div>
+        </aside>
+        <section class="card grow">
+          <h2 id="workflow-title">Select a package</h2>
+          <p id="workflow-note" class="muted"></p>
+          <div id="workflow-graph" class="graph" role="img" aria-label="Package control flow"></div>
+          <h3>Steps</h3>
+          <div class="table-wrap"><table id="steps">
+            <thead><tr><th>Step</th><th>Raw type</th><th>On success</th><th>On failure</th><th>Invokes</th><th>Quality</th></tr></thead>
+            <tbody></tbody></table></div>
+        </section>
+      </div>
+      <div id="lineage-layout" class="layout">
+        <aside class="card">
+          <h2>Tables</h2>
+          <label class="sr" for="search">Search tables</label>
+          <input id="search" type="search" placeholder="Search tables (e.g. SCHEMA.TABLE)" autocomplete="off">
+          <ul id="results" class="results" aria-label="Search results"></ul>
+          <p id="results-hint" class="muted"></p>
+          <h2 id="columns-title" hidden>Columns</h2>
+          <ul id="columns" class="results" aria-label="Columns of the selected table"></ul>
+        </aside>
+
+        <section class="card grow">
+          <div class="toolbar">
+            <h2 id="graph-title">Lineage</h2>
+            <label>Direction
+              <select id="direction">
+                <option value="both">Upstream and downstream</option>
+                <option value="upstream">Upstream (sources)</option>
+                <option value="downstream">Downstream (targets)</option>
+              </select>
+            </label>
+            <label>Depth
+              <select id="depth">
+                <option>1</option><option>2</option><option selected>3</option><option>5</option><option>10</option>
+              </select>
+            </label>
+          </div>
+          <p id="graph-note" class="muted"></p>
+          <div id="graph" class="graph" role="img" aria-label="Lineage graph"></div>
+          <div class="legend muted">
+            <span class="dot resolved"></span> resolved table
+            <span class="dot unresolved"></span> name only (not resolved in repository)
+            <span class="dot root"></span> selected
+            <span>Dashed edge: no column trace or name only</span>
+            <span class="dot complete"></span> complete
+            <span class="dot partial"></span> partial
+            <span class="dot opaque"></span> opaque
+          </div>
+          <h3 id="flows-title">Flows</h3>
+          <div class="table-wrap">
+            <table id="edges">
+              <thead><tr><th>Source</th><th>Target</th><th>Mapping</th><th>Through</th><th>Confidence</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="conditions-box" hidden>
+            <h3>Conditions on this table</h3>
+            <p class="muted">Columns that select or join its rows (dataset level, not repeated per column).</p>
+            <div class="table-wrap">
+              <table id="conditions">
+                <thead><tr><th>Column</th><th>Condition</th><th>Mapping</th><th>Rule</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="vendor/graph.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
