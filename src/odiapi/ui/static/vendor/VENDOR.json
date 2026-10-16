@@ -1,0 +1,59 @@
+{
+ "graph.js": {
+  "package": "graph bundle (react, react-dom, @xyflow/react and dependencies)",
+  "version": "@xyflow/react@12.11.6, @xyflow/system@0.0.82, classcat@5.0.5, d3-color@3.1.0, d3-dispatch@3.0.1, d3-drag@3.0.0, d3-ease@3.0.1, d3-interpolate@3.0.1, d3-selection@3.0.0, d3-timer@3.0.1, d3-transition@3.0.1, d3-zoom@3.0.0, react@18.3.1, react-dom@18.3.1, scheduler@0.23.2, use-sync-external-store@1.7.0, zustand@4.5.7",
+  "license": "BSD-3-Clause, ISC, MIT (see graph.LICENSE)",
+  "source": "ui-build/ (npm lockfile pins every package)",
+  "sha256": "5ffcfc9b94ace5ed84e5747d110f5ce8bcc0c9381ca6bb9c752fbb2907caa964",
+  "purpose": "graph rendering and interaction (ADR 0028)"
+ },
+ "graph.css": {
+  "package": "@xyflow/react styles",
+  "version": "@xyflow/react@12.11.6",
+  "license": "MIT (see graph.LICENSE)",
+  "source": "ui-build/",
+  "sha256": "1243b61a71923367ce620fb944427c80c9b03e863e18374fcf4f74d6d06f63fc",
+  "purpose": "graph styles (ADR 0028)"
+ },
+ "elk-worker.min.js": {
+  "package": "elkjs",
+  "version": "0.12.0",
+  "license": "EPL-2.0",
+  "source": "https://registry.npmjs.org/elkjs/-/elkjs-0.12.0.tgz",
+  "source_integrity": "sha512-YZcKynxVxYoKIOEpywEPwCFdg+BTbxQRNf3pbwdDCvc8O3kQD8bmIwSxKU1eOTVc4Xo+VG9Te+575mlfvOrhEQ==",
+  "sha256": "e4f5c51c6f2fd564bb64e52e81c4a85a316ef2f24f8b90e1db5eb886c765b030",
+  "purpose": "graph layout worker (ADR 0028)"
+ },
+ "workspace.js": {
+  "package": "graph bundle (react, react-dom, @xyflow/react and dependencies)",
+  "version": "@xyflow/react@12.11.6, @xyflow/system@0.0.82, classcat@5.0.5, d3-color@3.1.0, d3-dispatch@3.0.1, d3-drag@3.0.0, d3-ease@3.0.1, d3-interpolate@3.0.1, d3-selection@3.0.0, d3-timer@3.0.1, d3-transition@3.0.1, d3-zoom@3.0.0, react@18.3.1, react-dom@18.3.1, scheduler@0.23.2, use-sync-external-store@1.7.0, zustand@4.5.7",
+  "license": "See workspace.LICENSE and elk-worker.LICENSE",
+  "source": "ui-build/ (npm lockfile pins every package)",
+  "sha256": "479162ce298a6fc5e15fb623cfb881b13543b824e16a7375271695dabbf6bcfe",
+  "purpose": "Authenticated workspace (ADR 0031, 0032)"
+ },
+ "workspace.css": {
+  "package": "graph bundle (react, react-dom, @xyflow/react and dependencies)",
+  "version": "@xyflow/react@12.11.6, @xyflow/system@0.0.82, classcat@5.0.5, d3-color@3.1.0, d3-dispatch@3.0.1, d3-drag@3.0.0, d3-ease@3.0.1, d3-interpolate@3.0.1, d3-selection@3.0.0, d3-timer@3.0.1, d3-transition@3.0.1, d3-zoom@3.0.0, react@18.3.1, react-dom@18.3.1, scheduler@0.23.2, use-sync-external-store@1.7.0, zustand@4.5.7",
+  "license": "See workspace.LICENSE and elk-worker.LICENSE",
+  "source": "ui-build/ (npm lockfile pins every package)",
+  "sha256": "f835b6cfac1cfca4f385c5c902fa0f301e36ebde575340674758ed2ebd62d8ba",
+  "purpose": "Authenticated workspace (ADR 0031, 0032)"
+ },
+ "product-tour.js": {
+  "package": "graph bundle (react, react-dom, @xyflow/react and dependencies)",
+  "version": "@xyflow/react@12.11.6, @xyflow/system@0.0.82, classcat@5.0.5, d3-color@3.1.0, d3-dispatch@3.0.1, d3-drag@3.0.0, d3-ease@3.0.1, d3-interpolate@3.0.1, d3-selection@3.0.0, d3-timer@3.0.1, d3-transition@3.0.1, d3-zoom@3.0.0, react@18.3.1, react-dom@18.3.1, scheduler@0.23.2, use-sync-external-store@1.7.0, zustand@4.5.7",
+  "license": "See product-tour.LICENSE and elk-worker.LICENSE",
+  "source": "ui-build/ (npm lockfile pins every package)",
+  "sha256": "885899219139a78539b207e4aa84a5a9a09f370478effb3a75d3671e1edb5f41",
+  "purpose": "Synthetic training with account progress (ADR 0033)"
+ },
+ "product-tour.css": {
+  "package": "graph bundle (react, react-dom, @xyflow/react and dependencies)",
+  "version": "@xyflow/react@12.11.6, @xyflow/system@0.0.82, classcat@5.0.5, d3-color@3.1.0, d3-dispatch@3.0.1, d3-drag@3.0.0, d3-ease@3.0.1, d3-interpolate@3.0.1, d3-selection@3.0.0, d3-timer@3.0.1, d3-transition@3.0.1, d3-zoom@3.0.0, react@18.3.1, react-dom@18.3.1, scheduler@0.23.2, use-sync-external-store@1.7.0, zustand@4.5.7",
+  "license": "See product-tour.LICENSE and elk-worker.LICENSE",
+  "source": "ui-build/ (npm lockfile pins every package)",
+  "sha256": "291e38a691b0611b81f4f50ec155581dc585c1762df8c9c7f78b131ee2dffdf7",
+  "purpose": "Synthetic training with account progress (ADR 0033)"
+ }
+}
