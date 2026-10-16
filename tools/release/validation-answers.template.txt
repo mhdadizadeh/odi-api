@@ -1,0 +1,95 @@
+# odiapi validation answers. Fill in numbers or the listed words only; leave a value empty if not answered.
+# Nothing else is accepted: no names, no text. Results stay on the host until the cycle builds the return file.
+# count = whole number; verdict = pass | fail | unknown; match = matched | not_matched | unknown
+# reason = order_differs | name_incomplete | value_differs | missing_in_odiapi | missing_in_studio | unreadable | too_slow | not_applicable | other
+
+# --- P-01 ---
+# objects in state 'encryption indicated' (Artifacts page) (count)
+p01_flagged =
+# of three opened in ODI Studio, how many bodies are readable (count)
+p01_readable_in_studio =
+# --- P-02 ---
+# SORTER property names matched to an ODI documentation entry (match)
+p02_sorter =
+# why it failed or differs (order_differs, name_incomplete, value_differs, missing_in_odiapi, missing_in_studio, unreadable, too_slow, not_applicable, other) (reason)
+p02_sorter_reason =
+# SET property names matched to an ODI documentation entry (match)
+p02_set =
+# why it failed or differs (order_differs, name_incomplete, value_differs, missing_in_odiapi, missing_in_studio, unreadable, too_slow, not_applicable, other) (reason)
+p02_set_reason =
+# PIVOT property names matched to an ODI documentation entry (match)
+p02_pivot =
+# why it failed or differs (order_differs, name_incomplete, value_differs, missing_in_odiapi, missing_in_studio, unreadable, too_slow, not_applicable, other) (reason)
+p02_pivot_reason =
+# UNPIVOT property names matched to an ODI documentation entry (match)
+p02_unpivot =
+# why it failed or differs (order_differs, name_incomplete, value_differs, missing_in_odiapi, missing_in_studio, unreadable, too_slow, not_applicable, other) (reason)
+p02_unpivot_reason =
+# SUBQUERYFILTER property names matched to an ODI documentation entry (match)
+p02_subqueryfilter =
+# why it failed or differs (order_differs, name_incomplete, value_differs, missing_in_odiapi, missing_in_studio, unreadable, too_slow, not_applicable, other) (reason)
+p02_subqueryfilter_reason =
+# --- P-03 ---
+# one long procedure body compared with Studio is complete (verdict)
+p03_long_body_complete =
+# why it failed or differs (order_differs, name_incomplete, value_differs, missing_in_odiapi, missing_in_studio, unreadable, too_slow, not_applicable, other) (reason)
+p03_long_body_complete_reason =
+# --- P-04 ---
+# seconds from stage start to the first snapshot (count)
+p04_first_snapshot_seconds =
+# peak memory in MB (return bundle, lineage_build) (count)
+p04_peak_memory_mb =
+# seconds to open one large mapping by hand (count)
+p04_open_large_mapping_seconds =
+# seconds to open the Quality page by hand (count)
+p04_quality_page_seconds =
+# --- P-05 ---
+# operators: expressions that match Studio (count)
+b_operators_pass =
+# operators: expressions that differ (count)
+b_operators_fail =
+# why it failed or differs (order_differs, name_incomplete, value_differs, missing_in_odiapi, missing_in_studio, unreadable, too_slow, not_applicable, other) (reason)
+b_operators_fail_reason =
+# binding: expressions whose placeholders match (count)
+b_binding_pass =
+# binding: expressions that differ (count)
+b_binding_fail =
+# why it failed or differs (order_differs, name_incomplete, value_differs, missing_in_odiapi, missing_in_studio, unreadable, too_slow, not_applicable, other) (reason)
+b_binding_fail_reason =
+# components compared with the same input and predicate order (count)
+b_components_pass =
+# components that differ (count)
+b_components_fail =
+# why it failed or differs (order_differs, name_incomplete, value_differs, missing_in_odiapi, missing_in_studio, unreadable, too_slow, not_applicable, other) (reason)
+b_components_fail_reason =
+# datastores whose physical schema in two contexts equals Topology (count)
+b_context_pass =
+# datastores that differ (count)
+b_context_fail =
+# why it failed or differs (order_differs, name_incomplete, value_differs, missing_in_odiapi, missing_in_studio, unreadable, too_slow, not_applicable, other) (reason)
+b_context_fail_reason =
+# packages whose step order and successors match (count)
+b_workflow_pass =
+# packages that differ (count)
+b_workflow_fail =
+# why it failed or differs (order_differs, name_incomplete, value_differs, missing_in_odiapi, missing_in_studio, unreadable, too_slow, not_applicable, other) (reason)
+b_workflow_fail_reason =
+# --- P-06 ---
+# Atlas, Structure lens: the whole repository opens collapsed and is readable (verdict)
+a_collapsed_view_usable =
+# why it failed or differs (order_differs, name_incomplete, value_differs, missing_in_odiapi, missing_in_studio, unreadable, too_slow, not_applicable, other) (reason)
+a_collapsed_view_usable_reason =
+# one project's folder tree equals ODI Studio (verdict)
+a_structure_matches_studio =
+# why it failed or differs (order_differs, name_incomplete, value_differs, missing_in_odiapi, missing_in_studio, unreadable, too_slow, not_applicable, other) (reason)
+a_structure_matches_studio_reason =
+# one package and one load plan equal ODI Studio (verdict)
+a_workflow_matches_studio =
+# why it failed or differs (order_differs, name_incomplete, value_differs, missing_in_odiapi, missing_in_studio, unreadable, too_slow, not_applicable, other) (reason)
+a_workflow_matches_studio_reason =
+# Dataflow lens: links compared with Studio (count)
+a_dataflow_links_checked =
+# of those, links that are real dependencies (count)
+a_dataflow_links_correct =
+# seconds to open the folder with most children (count)
+a_open_largest_folder_seconds =
