@@ -1,0 +1,16 @@
+services:
+  repository:
+    image: mysql:5.7.44
+    environment:
+      MYSQL_DATABASE: odi_demo
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    ports:
+      - "127.0.0.1:${ODIAPI_DEMO_MYSQL_PORT:-13357}:3306"
+    volumes:
+      - ./examples/demo-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./examples/demo-seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD", "mysql", "--protocol=tcp", "-h127.0.0.1", "-udemo_reader", "-pdemo-reader-only", "odi_demo", "-e", "SELECT COUNT(*) FROM SNP_MAPPING"]
+      interval: 3s
+      timeout: 3s
+      retries: 30

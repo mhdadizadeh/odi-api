@@ -1,0 +1,145 @@
+rules:
+- id: edge.direct.attribute-expression
+  version: 1
+  status: hypothesis
+  layer: edge
+  applies_to:
+    component_types:
+    - DATASTORE
+    - EXPRESSION
+    - AGGREGATE
+    - SET
+    - DISTINCT
+    - PIVOT
+    - UNPIVOT
+    - SUBQUERYFILTER
+    - OUTPUTSIGNATURE
+  reads:
+    SNP_MAP_ATTR:
+    - I_MAP_ATTR
+    - I_OWNER_MAP_CP
+    - I_MAP_REF
+    SNP_MAP_EXPR:
+    - I_MAP_EXPR
+    - I_OWNER_MAP_ATTR
+    - PARSED_TXT
+    - TXT
+    SNP_MAP_EXPR_REF:
+    - I_MAP_EXPR_REF
+    - I_OWNER_MAP_EXPR
+    - I_REF_MAP_ATTR
+    - I_REF_MAP_COMP
+    - I_REF_MAP_REF
+  primitive: attr_expr_refs
+  emits:
+    kind: direct
+    subtype_from: expression_class
+  on_missing:
+    referenced_attribute_absent: unresolved_edge
+  evidence:
+  - tag: H
+    source: synthetic regression cases
+    detail: See the named fixtures for the tested behavior.
+  fixtures:
+  - test_direct_edge_names_its_rule_and_evidence
+  - test_identity_is_classified_from_the_parsed_text
+  probes:
+  - p_expression_refs
+  - p_expressions_without_refs
+  - p_attribute_expressions_by_type
+- id: edge.direct.pass-through
+  version: 1
+  status: hypothesis
+  layer: edge
+  applies_to:
+    component_types:
+    - FILTER
+    - JOIN
+    - LOOKUP
+    - SORTER
+  reads:
+    SNP_MAP_ATTR:
+    - I_MAP_ATTR
+    - I_OWNER_MAP_CP
+  primitive: pass_through
+  emits:
+    kind: none
+  on_missing:
+    own_attributes_present: report_violation
+  evidence:
+  - tag: H
+    source: synthetic regression cases
+    detail: See the named fixtures for the tested behavior.
+  fixtures:
+  - test_pass_through_components_emit_no_edges_and_are_covered
+  probes:
+  - p_attribute_expressions_by_type
+- id: edge.indirect.condition
+  version: 1
+  status: hypothesis
+  layer: edge
+  applies_to:
+    component_types:
+    - FILTER
+    - JOIN
+    - LOOKUP
+    - AGGREGATE
+    - SORTER
+    - PIVOT
+    - UNPIVOT
+    - SUBQUERYFILTER
+  reads:
+    SNP_MAP_PROP:
+    - I_MAP_PROP
+    - I_MAP_COMP
+    - I_PROP_DEF
+    SNP_MAP_PROP_DEF:
+    - I_MAP_PROP_DEF
+    - PROP_NAME
+    SNP_MAP_EXPR:
+    - I_MAP_EXPR
+    - I_OWNER_MAP_PROP
+    SNP_MAP_EXPR_REF:
+    - I_MAP_EXPR_REF
+    - I_OWNER_MAP_EXPR
+    - I_REF_MAP_ATTR
+  primitive: condition_refs
+  emits:
+    kind: indirect
+    target: dataset
+  evidence:
+  - tag: H
+    source: synthetic regression cases
+    detail: See the named fixtures for the tested behavior.
+  fixtures:
+  - test_condition_reaches_every_marked_target_downstream
+  probes:
+  - p_property_expressions
+- id: role.target.integration-km
+  version: 1
+  status: hypothesis
+  layer: role
+  applies_to:
+    component_types:
+    - DATASTORE
+  reads:
+    SNP_PHY_NODE:
+    - I_PHY_NODE
+    - I_MAP_COMP
+    - I_TGT_COMP_KM
+  primitive: marker
+  params:
+    target_when: SNP_PHY_NODE.I_TGT_COMP_KM IS NOT NULL
+  emits:
+    role: target
+  on_missing:
+    no_marker_in_mapping: role_unknown
+  evidence:
+  - tag: H
+    source: synthetic regression cases
+    detail: See the named fixtures for the tested behavior.
+  fixtures:
+  - test_mapping_without_marker_is_role_unknown_and_has_no_indirect_edges
+  probes:
+  - p_target_marker_agreement
+  - p_physical_design

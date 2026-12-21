@@ -1,0 +1,23 @@
+# secrets and local environment
+.env
+.venv/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+
+var/
+var-return/
+
+# repository content is never published (only structure is)
+*.sql
+*.sql.gz
+*.dump
+
+# build output
+dist/
+build/
+
+# The demo schema and seed are generated and entirely synthetic.
+!examples/demo-schema.sql
+!examples/demo-seed.sql
+.verification/

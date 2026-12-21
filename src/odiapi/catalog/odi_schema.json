@@ -1,0 +1,2705 @@
+{
+ "schema": "odi_demo",
+ "tables": {
+  "SNP_COL": {
+   "columns": [
+    {
+     "name": "COL_MANDATORY",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "COL_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "DEF_VALUE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "GLOBAL_ID",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "IND_HIVE_PARTITION",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_COL",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_TABLE",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "LONGC",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "POS",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "SCALEC",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "SOURCE_DT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [
+    {
+     "columns": [
+      "I_TABLE"
+     ],
+     "ref_table": "SNP_TABLE",
+     "ref_columns": [
+      "I_TABLE"
+     ]
+    }
+   ],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_CONNECT": {
+   "columns": [
+    {
+     "name": "CON_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "DSERV_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "GLOBAL_ID",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_CONNECT",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_TECHNO",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "JNDI_PWD",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "PASS",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "USER_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_CONTEXT": {
+   "columns": [
+    {
+     "name": "CONF_PASSW",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "CONTEXT_CODE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "CONTEXT_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "DEF_CONT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "GLOBAL_ID",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_CONTEXT",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_DATASOURCE": {
+   "columns": [
+    {
+     "name": "PASSWORD",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_DEPLOY_SPEC": {
+   "columns": [
+    {
+     "name": "I_MAP_REF",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_OWNER_MAPPING",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_ESS": {
+   "columns": [
+    {
+     "name": "SECU_CREDENTIALS",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "SECU_RUNTIME_CREDENTIALS",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_EXP_TXT_HEADER": {
+   "columns": [
+    {
+     "name": "FULL_TXT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_TXT",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_FOLDER": {
+   "columns": [
+    {
+     "name": "FOLDER_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "GLOBAL_ID",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_FOLDER",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_PROJECT",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "PAR_I_FOLDER",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_LINE_TRT": {
+   "columns": [
+    {
+     "name": "I_TRT",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_LOAD_PLAN": {
+   "columns": [
+    {
+     "name": "GLOBAL_ID",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_LOAD_PLAN",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "LOAD_PLAN_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_LOC_REP": {
+   "columns": [
+    {
+     "name": "ENC_IV",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "ENC_KEY",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "ENC_KEY_LEN",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "ENC_VCS_KEY",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "JPS_PASSWORD",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "REP_PASSW",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_LOC_REPW": {
+   "columns": [
+    {
+     "name": "ENC_IV",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "ENC_KEY",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "ENC_KEY_LEN",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "REP_PASSW",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "REP_VERSION",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_LP_STEP": {
+   "columns": [
+    {
+     "name": "GLOBAL_ID",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "IND_ENABLED",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_LOAD_PLAN",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_LP_STEP",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "LP_STEP_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "LP_STEP_TYPE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "PAR_I_LP_STEP",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "RESTART_TYPE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "SCEN_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "SCEN_VERSION",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "STEP_ORDER",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_LSCHEMA": {
+   "columns": [
+    {
+     "name": "GLOBAL_ID",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_LSCHEMA",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_TECHNO",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "LSCHEMA_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_MAPPING": {
+   "columns": [
+    {
+     "name": "GLOBAL_ID",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "IS_REUSABLE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_CONTEXT_MAP_REF",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_FOLDER",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_MAPPING",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_PROJECT",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_SC_MAPPING",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "LAST_DATE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "LAST_USER",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_MAP_ATTR": {
+   "columns": [
+    {
+     "name": "ATTR_POS",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "EXT_DT_QUAL_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "GRP_FUNC",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "INT_DT_QUAL_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "IS_REQUIRED",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_MAP_ATTR",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_MAP_REF",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_OWNER_MAP_CP",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_PAR_MAP_ATTR",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "LENGTH",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "PREC",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "SCALE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "SOURCE_DT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [
+    {
+     "columns": [
+      "I_OWNER_MAP_CP"
+     ],
+     "ref_table": "SNP_MAP_CP",
+     "ref_columns": [
+      "I_MAP_CP"
+     ]
+    }
+   ],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_MAP_COMP": {
+   "columns": [
+    {
+     "name": "I_MAP_COMP",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_MAP_COMP_TYPE",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_MAP_REF",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_OWNER_MAPPING",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_OWNER_MAP_COMP",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [
+    {
+     "columns": [
+      "I_OWNER_MAPPING"
+     ],
+     "ref_table": "SNP_MAPPING",
+     "ref_columns": [
+      "I_MAPPING"
+     ]
+    },
+    {
+     "columns": [
+      "I_MAP_COMP_TYPE"
+     ],
+     "ref_table": "SNP_MAP_COMP_TYPE",
+     "ref_columns": [
+      "I_MAP_COMP_TYPE"
+     ]
+    },
+    {
+     "columns": [
+      "I_MAP_REF"
+     ],
+     "ref_table": "SNP_MAP_REF",
+     "ref_columns": [
+      "I_MAP_REF"
+     ]
+    }
+   ],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_MAP_COMP_TYPE": {
+   "columns": [
+    {
+     "name": "IS_STORAGE_COMP",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_MAP_COMP_TYPE",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_MAP_CONN": {
+   "columns": [
+    {
+     "name": "I_END_MAP_CP",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_MAP_CONN",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_OWNER_MAPPING",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_START_MAP_CP",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [
+    {
+     "columns": [
+      "I_START_MAP_CP"
+     ],
+     "ref_table": "SNP_MAP_CP",
+     "ref_columns": [
+      "I_MAP_CP"
+     ]
+    },
+    {
+     "columns": [
+      "I_END_MAP_CP"
+     ],
+     "ref_table": "SNP_MAP_CP",
+     "ref_columns": [
+      "I_MAP_CP"
+     ]
+    }
+   ],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_MAP_CP": {
+   "columns": [
+    {
+     "name": "CARDINALITY",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "COMP_SUB_TYPE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "CP_ORDER",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "CP_POS",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "DIRECTION",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_MAP_CP",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_OWNER_MAP_COMP",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_PAR_MAP_CP",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [
+    {
+     "columns": [
+      "I_OWNER_MAP_COMP"
+     ],
+     "ref_table": "SNP_MAP_COMP",
+     "ref_columns": [
+      "I_MAP_COMP"
+     ]
+    }
+   ],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_MAP_EXPR": {
+   "columns": [
+    {
+     "name": "EXEC_ON_HINT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "HAS_UNPARSED_IDENT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "IS_ACTIVE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "IS_PARSED",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_DIS_TECH_REF",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_EX_ON_LS_REF",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_MAP_CP",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_MAP_EXPR",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_OWNER_MAP_ATTR",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_OWNER_MAP_PROP",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "PARSED_TXT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "TEXT_ONLY",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "TXT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [
+    {
+     "columns": [
+      "I_OWNER_MAP_ATTR"
+     ],
+     "ref_table": "SNP_MAP_ATTR",
+     "ref_columns": [
+      "I_MAP_ATTR"
+     ]
+    },
+    {
+     "columns": [
+      "I_OWNER_MAP_PROP"
+     ],
+     "ref_table": "SNP_MAP_PROP",
+     "ref_columns": [
+      "I_MAP_PROP"
+     ]
+    }
+   ],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_MAP_EXPR_REF": {
+   "columns": [
+    {
+     "name": "I_MAP_EXPR_REF",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_OWNER_MAP_EXPR",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_REF_MAP_ATTR",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_REF_MAP_COMP",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_REF_MAP_REF",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_SCOPING_MAP_CP",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "REF_KEY",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [
+    {
+     "columns": [
+      "I_OWNER_MAP_EXPR"
+     ],
+     "ref_table": "SNP_MAP_EXPR",
+     "ref_columns": [
+      "I_MAP_EXPR"
+     ]
+    },
+    {
+     "columns": [
+      "I_REF_MAP_ATTR"
+     ],
+     "ref_table": "SNP_MAP_ATTR",
+     "ref_columns": [
+      "I_MAP_ATTR"
+     ]
+    },
+    {
+     "columns": [
+      "I_REF_MAP_REF"
+     ],
+     "ref_table": "SNP_MAP_REF",
+     "ref_columns": [
+      "I_MAP_REF"
+     ]
+    }
+   ],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_MAP_PROP": {
+   "columns": [
+    {
+     "name": "IS_HIDDEN",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_MAP_ATTR",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_MAP_COMP",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_MAP_CP",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_MAP_PROP",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_OWNER_MAPPING",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_PROP_DEF",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "PROP_ORDER",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "PROP_TYPE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "PROP_VALUE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [
+    {
+     "columns": [
+      "I_MAP_COMP"
+     ],
+     "ref_table": "SNP_MAP_COMP",
+     "ref_columns": [
+      "I_MAP_COMP"
+     ]
+    }
+   ],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_MAP_PROP_DEF": {
+   "columns": [
+    {
+     "name": "I_MAP_PROP_DEF",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "PROP_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_MAP_REF": {
+   "columns": [
+    {
+     "name": "ADAPTER_INTF_TYPE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_MAP_REF",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_OWNER_MAPPING",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_REF_ID",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "QUALIFIED_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "REF_GUID",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_MODEL": {
+   "columns": [
+    {
+     "name": "COD_MOD",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "GLOBAL_ID",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_MOD",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "LSCHEMA_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "MOD_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "TECH_INT_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_MTXT": {
+   "columns": [
+    {
+     "name": "ENC",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "ENC_KEY",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "ENC_KEY_VECT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "FULL_TXT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_TXT",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_PACKAGE": {
+   "columns": [
+    {
+     "name": "GLOBAL_ID",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_FOLDER",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_PACKAGE",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "PACK_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_PHY_NODE": {
+   "columns": [
+    {
+     "name": "I_CHECK_KM",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_MAP_COMP",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_OWNER_DS",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_PAR_PHY_NODE",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_PHY_NODE",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_SRC_COMP_KM",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_TGT_COMP_KM",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "NODE_TYPE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "STAGE_TABLE_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_POP": {
+   "columns": [
+    {
+     "name": "DEMO_PLACEHOLDER",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_PROJECT": {
+   "columns": [
+    {
+     "name": "GLOBAL_ID",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_PROJECT",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "LAST_DATE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "LAST_USER",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "PROJECT_CODE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "PROJECT_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_PSCHEMA": {
+   "columns": [
+    {
+     "name": "CATALOG_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "GLOBAL_ID",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_CONNECT",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_PSCHEMA",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "SCHEMA_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "WS_PASS",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [
+    {
+     "columns": [
+      "I_CONNECT"
+     ],
+     "ref_table": "SNP_CONNECT",
+     "ref_columns": [
+      "I_CONNECT"
+     ]
+    }
+   ],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_PSCHEMA_CONT": {
+   "columns": [
+    {
+     "name": "I_CONTEXT",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_LSCHEMA",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_PSCHEMA",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [
+    {
+     "columns": [
+      "I_LSCHEMA"
+     ],
+     "ref_table": "SNP_LSCHEMA",
+     "ref_columns": [
+      "I_LSCHEMA"
+     ]
+    },
+    {
+     "columns": [
+      "I_PSCHEMA"
+     ],
+     "ref_table": "SNP_PSCHEMA",
+     "ref_columns": [
+      "I_PSCHEMA"
+     ]
+    }
+   ],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_PWD_POLICY": {
+   "columns": [
+    {
+     "name": "I_PWD_POLICY",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "PWD_POLICY_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "USER_PWD",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_PWD_RULE": {
+   "columns": [
+    {
+     "name": "I_PWD_POLICY",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_PWD_RULE",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "PWD_FIELD",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_SB_TASK": {
+   "columns": [
+    {
+     "name": "COL_ENC_KEY",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "COL_ENC_KEY_VECT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "DEF_ENC_KEY",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "DEF_ENC_KEY_VECT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_SCEN": {
+   "columns": [
+    {
+     "name": "GLOBAL_ID",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_MAPPING",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_PACKAGE",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_TRT",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_VAR",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "SCEN_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "SCEN_NO",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "SCEN_VERSION",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_SCEN_STEP": {
+   "columns": [
+    {
+     "name": "CONTEXT_CODE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_SCEN_TASK": {
+   "columns": [
+    {
+     "name": "COL_ENC_KEY",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "COL_ENC_KEY_VECT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "DEF_ENC_KEY",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "DEF_ENC_KEY_VECT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_SESSION": {
+   "columns": [
+    {
+     "name": "CONTEXT_CODE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_SESS_TASK": {
+   "columns": [
+    {
+     "name": "COL_ENC_KEY",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "COL_ENC_KEY_VECT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "DEF_ENC_KEY",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "DEF_ENC_KEY_VECT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_SESS_TASK_LOG": {
+   "columns": [
+    {
+     "name": "COL_ENC_KEY",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "COL_ENC_KEY_VECT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "DEF_ENC_KEY",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "DEF_ENC_KEY_VECT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_STEP": {
+   "columns": [
+    {
+     "name": "CONTEXT_CODE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "GLOBAL_ID",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_MAPPING",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_MOD",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_PACKAGE",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_POP",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_STEP",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_TRT",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_VAR",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "KO_EXIT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "KO_NEXT_STEP",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "KO_RETRY",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "KO_RETRY_INTERV",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "NNO",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "OK_EXIT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "OK_NEXT_STEP",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "STEP_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "STEP_TYPE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "VAR_OP",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [
+    {
+     "columns": [
+      "I_MAPPING"
+     ],
+     "ref_table": "SNP_MAPPING",
+     "ref_columns": [
+      "I_MAPPING"
+     ]
+    },
+    {
+     "columns": [
+      "I_PACKAGE"
+     ],
+     "ref_table": "SNP_PACKAGE",
+     "ref_columns": [
+      "I_PACKAGE"
+     ]
+    }
+   ],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_SUB_MODEL": {
+   "columns": [
+    {
+     "name": "I_MOD",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_SMOD",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_TABLE": {
+   "columns": [
+    {
+     "name": "GLOBAL_ID",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_MOD",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_SC_TABLE",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_SUB_MODEL",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_TABLE",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "RES_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "TABLE_ALIAS",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "TABLE_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [
+    {
+     "columns": [
+      "I_MOD",
+      "I_SUB_MODEL"
+     ],
+     "ref_table": "SNP_SUB_MODEL",
+     "ref_columns": [
+      "I_MOD",
+      "I_SMOD"
+     ]
+    }
+   ],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_TECHNO": {
+   "columns": [
+    {
+     "name": "I_TECHNO",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "TECH_INT_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_TRT": {
+   "columns": [
+    {
+     "name": "GLOBAL_ID",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "IS_SEEDED",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_FOLDER",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_PROJECT",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_TRT",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_TXT_DEL_TXT",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_TXT_TRT_TXT",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "TRT_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "TRT_TYPE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_TXT_HEADER": {
+   "columns": [
+    {
+     "name": "ENC",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "ENC_KEY",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "ENC_KEY_VECT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "FULL_TEXT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_TXT",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_UFUNC": {
+   "columns": [
+    {
+     "name": "GLOBAL_ID",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "GROUP_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_PROJECT",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_TXT_DEF",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_UFUNC",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "UFUNC_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_UFUNC_IMPL": {
+   "columns": [
+    {
+     "name": "GLOBAL_ID",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_TXT_IMPL",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_UFUNC",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_UFUNC_IMPL",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_USER": {
+   "columns": [
+    {
+     "name": "PASS",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  },
+  "SNP_VAR": {
+   "columns": [
+    {
+     "name": "GLOBAL_ID",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "IND_STORE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_PROJECT",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_TXT_VAR",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_TXT_VAR_IN",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_TXT_VAR_VAL_TXT",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "I_VAR",
+     "type": "bigint",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "VAR_DATATYPE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "VAR_NAME",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "VAR_TXT",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    },
+    {
+     "name": "VAR_TYPE",
+     "type": "longtext",
+     "nullable": true,
+     "default": null,
+     "extra": null
+    }
+   ],
+   "primary_key": [],
+   "unique_keys": {},
+   "foreign_keys": [],
+   "referenced_by": [],
+   "approx_rows": 0
+  }
+ },
+ "fingerprint": "4469b1fbd434e5006bda40a21e8a75ce8259800631aba8675cc0e3115a6aeacd"
+}
